@@ -2,11 +2,12 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/day_types.php';
 
 $admin = require_role('admin');
 
 $stmt = db()->query(
-    'SELECT d.day_number, d.title, d.description, d.image_path, d.updated_at, o.opened_at
+    'SELECT d.day_number, d.content_type, d.title, d.description, d.image_path, d.video_path, d.content_data, d.updated_at, o.opened_at
      FROM days d
      LEFT JOIN openings o ON o.day_number = d.day_number
      ORDER BY d.day_number ASC'
@@ -16,7 +17,7 @@ $days = $stmt->fetchAll();
 $withContent = 0;
 $openedCount = 0;
 foreach ($days as $d) {
-    if (trim((string)$d['title']) !== '' || trim((string)$d['description']) !== '' || !empty($d['image_path'])) {
+    if (day_has_content($d)) {
         $withContent++;
     }
     if (!empty($d['opened_at'])) {
@@ -31,7 +32,7 @@ $startDate = get_setting('start_date', '2026-12-01');
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1628">
+  <meta name="theme-color" content="#1f060a">
   <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
   <title>Panel Admin · Calendario de Adviento 🎄</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
@@ -68,24 +69,34 @@ $startDate = get_setting('start_date', '2026-12-01');
     <section class="days-grid" aria-label="Lista de 24 días">
       <?php foreach ($days as $d):
         $num = (int)$d['day_number'];
-        $hasContent = trim((string)$d['title']) !== '' || trim((string)$d['description']) !== '' || !empty($d['image_path']);
+        $hasContent = day_has_content($d);
         $isOpened = !empty($d['opened_at']);
+        $meta = day_type_meta($d['content_type'] ?? 'photo');
+        $isFinale = ($num === 24);
       ?>
-        <article class="day-card <?= $isOpened ? 'is-opened' : '' ?>" data-day="<?= $num ?>">
+        <article class="day-card <?= $isOpened ? 'is-opened' : '' ?> <?= $isFinale ? 'is-finale' : '' ?>" data-day="<?= $num ?>">
           <div class="day-card-media">
-            <span class="day-badge">Día <?= $num ?></span>
+            <span class="day-badge <?= $isFinale ? 'day-badge-gold' : '' ?>">
+              <?= $isFinale ? 'Día 24 ✨' : 'Día ' . $num ?>
+            </span>
             <?php if (!empty($d['image_path'])): ?>
-              <img src="<?= e(base_url($d['image_path'])) ?>" alt="Día <?= $num ?>" loading="lazy">
+              <img src="<?= e(base_url((string)$d['image_path'])) ?>" alt="Día <?= $num ?>" loading="lazy">
+            <?php elseif (!empty($d['video_path'])): ?>
+              <div class="day-placeholder day-placeholder-type">
+                <span>🎬</span>
+                <small>Video cargado</small>
+              </div>
             <?php else: ?>
-              <div class="day-placeholder">🎁</div>
+              <div class="day-placeholder"><?= $hasContent ? $meta['icon'] : '🎁' ?></div>
             <?php endif; ?>
           </div>
 
           <div class="day-card-body">
-            <h2 class="day-title"><?= $d['title'] ? e($d['title']) : '<span class="muted">Sin título</span>' ?></h2>
+            <h2 class="day-title"><?= $d['title'] ? e((string)$d['title']) : '<span class="muted">Sin título</span>' ?></h2>
             <div class="day-tags">
+              <span class="tag tag-type"><?= $meta['icon'] ?> <?= e($meta['short_label']) ?></span>
               <span class="tag <?= $hasContent ? 'tag-ok' : 'tag-empty' ?>">
-                <?= $hasContent ? 'Con contenido' : 'Vacío' ?>
+                <?= $hasContent ? 'Listo' : 'Vacío' ?>
               </span>
               <span class="tag tag-state <?= $isOpened ? 'tag-opened' : 'tag-closed' ?>">
                 <?= $isOpened ? 'Abierto' : 'Cerrado' ?>

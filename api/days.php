@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/calendar_logic.php';
+require_once __DIR__ . '/../includes/day_types.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
     json_response(false, null, 'Método no permitido.', 405);
@@ -13,7 +14,7 @@ $isPreview = ($user['role'] === 'admin') && (($_GET['preview'] ?? '') === '1');
 
 $pdo = db();
 $stmt = $pdo->query(
-    'SELECT d.day_number, d.title, d.description, d.image_path, o.opened_at
+    'SELECT d.day_number, d.content_type, d.title, d.description, d.image_path, d.video_path, d.content_data, o.opened_at
      FROM days d
      LEFT JOIN openings o ON o.day_number = d.day_number
      ORDER BY d.day_number ASC'
@@ -28,9 +29,7 @@ if ($isPreview) {
 $days = [];
 foreach ($rows as $row) {
     $num = (int)$row['day_number'];
-    $hasContent = trim((string)$row['title']) !== ''
-        || trim((string)$row['description']) !== ''
-        || !empty($row['image_path']);
+    $hasContent = day_has_content($row);
 
     if ($isPreview) {
         $opened = in_array($num, $previewOpened, true);
@@ -42,16 +41,20 @@ foreach ($rows as $row) {
         $daysLeft = $unlocked ? 0 : days_until_unlock($num);
     }
 
-    // Nunca se envía contenido ni URL de imagen de días cerrados
-    $thumbUrl = ($opened && !empty($row['image_path'])) ? base_url($row['image_path']) : null;
+    // Nunca se envía contenido ni tipo ni media de días cerrados
+    $thumbUrl = ($opened && !empty($row['image_path'])) ? base_url((string)$row['image_path']) : null;
+    $typeMeta = $opened ? day_type_meta($row['content_type'] ?? 'photo') : null;
 
     $days[] = [
-        'day'         => $num,
-        'unlocked'    => $unlocked,
-        'opened'      => $opened,
-        'has_content' => $hasContent,
-        'days_left'   => $daysLeft,
-        'thumb_url'   => $thumbUrl,
+        'day'          => $num,
+        'unlocked'     => $unlocked,
+        'opened'       => $opened,
+        'has_content'  => $hasContent,
+        'days_left'    => $daysLeft,
+        'thumb_url'    => $thumbUrl,
+        'content_type' => $typeMeta ? $typeMeta['key'] : null,
+        'type_icon'    => $typeMeta ? $typeMeta['icon'] : null,
+        'type_label'   => $typeMeta ? $typeMeta['short_label'] : null,
     ];
 }
 

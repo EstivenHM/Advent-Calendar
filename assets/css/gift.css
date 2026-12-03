@@ -1,76 +1,83 @@
 .gift {
   position: relative;
-  aspect-ratio: 1 / 1;
-  border-radius: 16px;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
   outline: none;
   transition: transform 0.2s ease;
   /* Defaults */
-  --paper-bg: #b92b27;
-  --paper-pat: rgba(255, 255, 255, 0.12);
-  --ribbon: #f1c453;
-  --ribbon-dark: #c99226;
+  --paper-bg: #d92d26;
+  --paper-bg-2: #b91f1a;
+  --paper-text: #fff7f0;
+  --paper-border: rgba(255, 255, 255, 0.08);
+  --ribbon: rgba(255, 250, 240, 0.82);
+  --ribbon-dark: rgba(226, 206, 175, 0.65);
 }
 
 .gift:focus-visible {
   box-shadow: 0 0 0 3px var(--gold-bright);
 }
 
-/* 6 combinaciones navideñas de papel y lazo */
-.gift[data-theme="1"] {
-  --paper-bg: #b8292f;
-  --paper-pat: rgba(255, 232, 180, 0.14);
-  --ribbon: #f3c969;
-  --ribbon-dark: #c49022;
-}
-.gift[data-theme="2"] {
-  --paper-bg: #1e5631;
-  --paper-pat: rgba(255, 255, 255, 0.11);
-  --ribbon: #d9413b;
-  --ribbon-dark: #9c2420;
-}
-.gift[data-theme="3"] {
-  --paper-bg: #1f3b6e;
-  --paper-pat: rgba(243, 201, 105, 0.16);
-  --ribbon: #e8be63;
-  --ribbon-dark: #b68826;
-}
-.gift[data-theme="4"] {
-  --paper-bg: #7c1d3c;
-  --paper-pat: rgba(255, 240, 210, 0.14);
-  --ribbon: #f6e7cb;
-  --ribbon-dark: #cbb48b;
-}
-.gift[data-theme="5"] {
-  --paper-bg: #164e4a;
-  --paper-pat: rgba(255, 255, 255, 0.12);
-  --ribbon: #f3c969;
-  --ribbon-dark: #c28e23;
-}
-.gift[data-theme="6"] {
-  --paper-bg: #9a3412;
-  --paper-pat: rgba(255, 238, 195, 0.15);
-  --ribbon: #2a7043;
-  --ribbon-dark: #194a2b;
+/* 3 paletas principales inspiradas en el diseño + Dorado exclusivo para el 24 */
+.gift[data-style="cream"] {
+  --paper-bg: #f3ede4;
+  --paper-bg-2: #e7dfd2;
+  --paper-text: #a41d24;
+  --paper-border: rgba(255, 255, 255, 0.55);
 }
 
-/* Interior descubierto */
+.gift[data-style="red"] {
+  --paper-bg: #dc3128;
+  --paper-bg-2: #bf221c;
+  --paper-text: #fff6ee;
+  --paper-border: rgba(255, 190, 170, 0.2);
+}
+
+.gift[data-style="dark"] {
+  --paper-bg: #3f0a12;
+  --paper-bg-2: #2a060b;
+  --paper-text: #f3e9df;
+  --paper-border: rgba(255, 220, 200, 0.14);
+}
+
+.gift[data-style="gold"] {
+  --paper-bg: #e7c261;
+  --paper-bg-2: #b9821d;
+  --paper-text: #fff8e2;
+  --paper-border: rgba(255, 242, 196, 0.75);
+  --ribbon: rgba(255, 251, 240, 0.88);
+  --ribbon-dark: rgba(235, 220, 185, 0.72);
+}
+
+/* Interior descubierto cuando el regalo está abierto */
 .gift-inside {
   position: absolute;
   inset: 0;
-  border-radius: 16px;
+  border-radius: 15px;
   overflow: hidden;
-  background: radial-gradient(circle at center, #253f69 0%, #101d34 100%);
-  border: 2px solid rgba(230, 184, 92, 0.45);
+  background: radial-gradient(circle at top left, #4a1019 0%, #220509 100%);
+  border: 2px solid rgba(228, 182, 83, 0.52);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.45);
+  gap: 0.3rem;
+  padding: 0.75rem;
+  text-align: center;
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.48);
+}
+
+.gift[data-style="gold"] .gift-inside {
+  background: radial-gradient(circle at top, #5f420e 0%, #2a1a05 100%);
+  border-color: var(--gold-bright);
 }
 
 .gift-thumb {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -78,20 +85,38 @@
 }
 
 .gift-inside-fallback {
-  font-size: 2rem;
-  opacity: 0.85;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  z-index: 1;
+}
+
+.gift-inside-icon {
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  line-height: 1;
+}
+
+.gift-inside-type {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--gold-bright);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
 }
 
 .gift-day-chip {
   position: absolute;
-  bottom: 0.4rem;
-  left: 0.4rem;
-  background: rgba(11, 22, 40, 0.84);
-  border: 1px solid rgba(230, 184, 92, 0.5);
+  bottom: 0.45rem;
+  left: 0.45rem;
+  z-index: 2;
+  background: rgba(20, 4, 7, 0.84);
+  border: 1px solid rgba(228, 182, 83, 0.55);
   color: var(--gold-bright);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  padding: 0.15rem 0.48rem;
+  padding: 0.14rem 0.48rem;
   border-radius: 999px;
 }
 
@@ -99,122 +124,195 @@
 .gift-wrap {
   position: absolute;
   inset: 0;
-  border-radius: 16px;
+  border-radius: 15px;
   overflow: hidden;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-  transition: opacity 0.3s ease, transform 0.25s ease;
+  border: 1px solid var(--paper-border);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+  transition: opacity 0.3s ease, transform 0.22s ease, box-shadow 0.22s ease;
 }
 
 .gift-paper {
   position: absolute;
   inset: 0;
-  background-color: var(--paper-bg);
-  background-image:
-    repeating-linear-gradient(
-      45deg,
-      var(--paper-pat) 0 10px,
-      transparent 10px 20px
-    );
+  background: linear-gradient(155deg, var(--paper-bg) 0%, var(--paper-bg-2) 100%);
 }
 
-.gift-ribbon-v {
+/* Sutil brillo en la esquina del envoltorio */
+.gift-paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 82% 18%, rgba(255, 255, 255, 0.14), transparent 55%);
+  pointer-events: none;
+}
+
+/* Lazo y moño SOLO para el Día 24 Dorado (como en la foto) */
+.gift-ribbon-v,
+.gift-ribbon-h,
+.gift-bow,
+.gift-grand-badge,
+.gift-gold-stars {
+  display: none;
+}
+
+.gift[data-style="gold"] .gift-paper {
+  background: linear-gradient(135deg, #f6de8d 0%, #dfae45 48%, #b77e18 100%);
+}
+
+.gift[data-style="gold"] .gift-ribbon-v {
+  display: block;
   position: absolute;
   top: 0;
   bottom: 0;
   left: 50%;
-  width: 16%;
+  width: 11%;
   transform: translateX(-50%);
-  background: linear-gradient(90deg, var(--ribbon-dark), var(--ribbon), var(--ribbon-dark));
-  box-shadow: 0 0 6px rgba(0, 0, 0, 0.25);
+  background: linear-gradient(90deg, rgba(255, 250, 236, 0.72), rgba(255, 255, 255, 0.92), rgba(255, 250, 236, 0.72));
+  box-shadow: 0 0 10px rgba(130, 86, 12, 0.22);
 }
 
-.gift-ribbon-h {
+.gift[data-style="gold"] .gift-ribbon-h {
+  display: block;
   position: absolute;
   left: 0;
   right: 0;
-  top: 46%;
-  height: 16%;
+  top: 50%;
+  height: 11%;
   transform: translateY(-50%);
-  background: linear-gradient(180deg, var(--ribbon-dark), var(--ribbon), var(--ribbon-dark));
-  box-shadow: 0 0 6px rgba(0, 0, 0, 0.25);
+  background: linear-gradient(180deg, rgba(255, 250, 236, 0.72), rgba(255, 255, 255, 0.92), rgba(255, 250, 236, 0.72));
+  box-shadow: 0 0 10px rgba(130, 86, 12, 0.22);
 }
 
-.gift-bow {
+.gift[data-style="gold"] .gift-bow {
+  display: block;
   position: absolute;
-  top: 46%;
+  top: 50%;
   left: 50%;
-  width: 36px;
-  height: 22px;
+  width: 78px;
+  height: 52px;
   transform: translate(-50%, -50%);
   z-index: 3;
 }
 
-.bow-loop {
+.gift[data-style="gold"] .bow-loop {
   position: absolute;
-  top: 2px;
-  width: 17px;
-  height: 16px;
-  border: 3.5px solid var(--ribbon);
+  top: 4px;
+  width: 36px;
+  height: 30px;
+  border: 6px solid rgba(255, 252, 242, 0.92);
+  background: rgba(255, 248, 228, 0.28);
   border-radius: 50% 50% 45% 45%;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 3px 10px rgba(120, 76, 8, 0.25);
 }
 
-.bow-left {
-  left: 1px;
+.gift[data-style="gold"] .bow-left {
+  left: 3px;
   transform: rotate(-22deg);
 }
 
-.bow-right {
-  right: 1px;
+.gift[data-style="gold"] .bow-right {
+  right: 3px;
   transform: rotate(22deg);
 }
 
-.bow-knot {
+.gift[data-style="gold"] .bow-knot {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 10px;
-  height: 10px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
-  background: var(--ribbon);
-  border: 1px solid var(--ribbon-dark);
+  background: #fffaf0;
+  border: 2px solid rgba(210, 175, 100, 0.6);
   transform: translate(-50%, -50%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
 }
 
+.gift[data-style="gold"] .gift-grand-badge {
+  display: inline-block;
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 4;
+  background: rgba(255, 250, 238, 0.92);
+  color: #8c5a08;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.24rem 0.6rem;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(110, 70, 8, 0.22);
+}
+
+.gift[data-style="gold"] .gift-gold-stars {
+  display: block;
+  position: absolute;
+  top: 0.75rem;
+  right: 0.85rem;
+  z-index: 4;
+  font-size: 1rem;
+  color: rgba(255, 252, 240, 0.9);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.75);
+}
+
+/* Número en esquina inferior izquierda (como en la foto) */
 .gift-number {
   position: absolute;
-  top: 0.55rem;
-  left: 0.65rem;
+  bottom: 0.6rem;
+  left: 0.78rem;
   z-index: 4;
-  font-family: var(--font-serif);
-  font-size: clamp(1.35rem, 3.2vw, 1.9rem);
-  font-weight: 700;
-  color: #fff;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+  font-family: var(--font-sans);
+  font-size: clamp(1.55rem, 3.2vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--paper-text);
   line-height: 1;
 }
 
+.gift[data-style="gold"] .gift-number {
+  bottom: 0.75rem;
+  left: 0.95rem;
+  font-size: clamp(2.8rem, 6vw, 4.2rem);
+  color: rgba(255, 251, 238, 0.94);
+  text-shadow: 0 3px 14px rgba(120, 76, 8, 0.35);
+}
+
+/* Etiqueta discreta de estado en esquina superior derecha */
 .gift-status-label {
   position: absolute;
-  left: 0.45rem;
-  right: 0.45rem;
-  bottom: 0.45rem;
+  top: 0.52rem;
+  right: 0.52rem;
   z-index: 4;
-  text-align: center;
-  font-size: 0.78rem;
+  font-size: 0.68rem;
   font-weight: 700;
   color: #fff;
-  background: rgba(11, 22, 40, 0.68);
+  background: rgba(22, 4, 8, 0.52);
+  backdrop-filter: blur(4px);
   border-radius: 999px;
-  padding: 0.2rem 0.45rem;
+  padding: 0.18rem 0.5rem;
   white-space: nowrap;
+  max-width: calc(100% - 1rem);
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
+.gift[data-style="cream"] .gift-status-label {
+  background: rgba(164, 29, 36, 0.14);
+  color: #82171d;
+}
+
+.gift[data-style="gold"] .gift-status-label {
+  top: auto;
+  bottom: 0.85rem;
+  right: 0.85rem;
+  background: rgba(82, 50, 4, 0.55);
+  color: #fff8e2;
+}
+
 /* Estados */
 .gift.is-locked .gift-wrap {
-  filter: saturate(0.35) brightness(0.68);
+  filter: saturate(0.68) brightness(0.84);
 }
 
 .gift.is-locked {
@@ -222,7 +320,7 @@
 }
 
 .gift.is-available {
-  animation: giftPulse 2.4s ease-in-out infinite;
+  animation: giftPulse 2.5s ease-in-out infinite;
 }
 
 .gift.is-available:hover {
@@ -230,12 +328,12 @@
 }
 
 .gift.is-available .gift-wrap {
-  box-shadow: 0 0 0 2px rgba(247, 212, 134, 0.75), 0 10px 26px rgba(230, 184, 92, 0.32);
+  box-shadow: 0 0 0 2px rgba(247, 217, 140, 0.85), 0 12px 28px rgba(228, 182, 83, 0.32);
 }
 
 .gift.is-available .gift-status-label {
-  background: rgba(230, 184, 92, 0.92);
-  color: #1b1305;
+  background: var(--gold-bright);
+  color: #291604;
 }
 
 .gift.is-opened .gift-wrap {
@@ -269,24 +367,19 @@
   position: absolute;
   inset: 0;
   border-radius: 14px;
-  background-color: var(--paper-bg);
-  background-image: repeating-linear-gradient(
-    45deg,
-    var(--paper-pat) 0 10px,
-    transparent 10px 20px
-  );
+  background: linear-gradient(155deg, var(--paper-bg) 0%, var(--paper-bg-2) 100%);
   will-change: transform, opacity;
   transition: transform 0.95s cubic-bezier(0.16, 0.84, 0.32, 1), opacity 0.85s ease-out;
 }
 
 .gift-shard-bow {
   position: absolute;
-  top: 46%;
+  top: 50%;
   left: 50%;
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: var(--ribbon);
+  background: var(--gold-bright);
   box-shadow: 0 0 12px var(--gold-bright);
   transform: translate(-50%, -50%) scale(1);
   transition: transform 0.8s cubic-bezier(0.18, 0.89, 0.32, 1.28), opacity 0.75s ease-out;
@@ -309,22 +402,22 @@
   position: absolute;
   inset: -6px;
   border-radius: 20px;
-  background: radial-gradient(circle, rgba(247, 212, 134, 0.85) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(247, 217, 140, 0.85) 0%, transparent 70%);
   opacity: 0;
   animation: giftGlow 0.9s ease-out forwards;
 }
 
 @keyframes giftPulse {
   0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.028); }
+  50% { transform: scale(1.022); }
 }
 
 @keyframes giftWobble {
   0% { transform: rotate(0deg) scale(1.03); }
-  25% { transform: rotate(-3deg) scale(1.04); }
-  50% { transform: rotate(3deg) scale(1.04); }
-  75% { transform: rotate(-2deg) scale(1.03); }
-  100% { transform: rotate(0deg) scale(1.03); }
+  25% { transform: rotate(-2.5deg) scale(1.035); }
+  50% { transform: rotate(2.5deg) scale(1.035); }
+  75% { transform: rotate(-1.5deg) scale(1.025); }
+  100% { transform: rotate(0deg) scale(1.025); }
 }
 
 @keyframes giftNudge {

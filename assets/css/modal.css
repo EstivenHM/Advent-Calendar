@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: 500;
-  background: rgba(6, 12, 24, 0.78);
+  background: rgba(14, 2, 5, 0.82);
   backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
@@ -23,17 +23,22 @@
 .modal-card {
   position: relative;
   width: 100%;
-  max-width: 520px;
+  max-width: 530px;
   max-height: 90vh;
   overflow-y: auto;
   background: var(--surface-light);
   color: var(--text-dark);
   border-radius: 22px;
   border: 2px solid var(--gold);
-  padding: 1.6rem 1.4rem 1.5rem;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  padding: 1.55rem 1.4rem 1.5rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
   transform: translateY(16px) scale(0.96);
   transition: transform 0.28s cubic-bezier(0.18, 0.89, 0.32, 1.15);
+}
+
+.modal-card[data-type="letter"] {
+  max-width: 590px;
+  background: #fbf3e4;
 }
 
 .modal-backdrop.is-open .modal-card {
@@ -48,7 +53,7 @@
   height: 36px;
   border-radius: 50%;
   border: none;
-  background: rgba(29, 39, 56, 0.1);
+  background: rgba(37, 19, 22, 0.1);
   color: var(--text-dark);
   font-size: 1.05rem;
   font-weight: 700;
@@ -60,27 +65,45 @@
 }
 
 .modal-close:hover {
-  background: rgba(29, 39, 56, 0.2);
+  background: rgba(37, 19, 22, 0.2);
+}
+
+.modal-header-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+  padding-right: 2.2rem;
 }
 
 .modal-day-pill {
   display: inline-block;
   background: var(--crimson);
   color: #fff;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   padding: 0.25rem 0.75rem;
   border-radius: 999px;
-  margin-bottom: 0.85rem;
+}
+
+.modal-type-pill {
+  display: inline-block;
+  background: rgba(164, 29, 36, 0.1);
+  color: #7b1d1d;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
 }
 
 .modal-media {
   margin: 0 0 1rem;
   border-radius: 14px;
   overflow: hidden;
-  background: #1b2434;
+  background: #23090e;
   cursor: zoom-in;
   display: flex;
   align-items: center;
@@ -89,10 +112,25 @@
 
 .modal-media img {
   width: 100%;
-  max-height: 55vh;
+  max-height: 54vh;
   height: auto;
   object-fit: contain;
   display: block;
+}
+
+.modal-video-wrap {
+  margin: 0 0 1rem;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0d0305;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+}
+
+.modal-video-wrap video {
+  width: 100%;
+  max-height: 56vh;
+  display: block;
+  background: #000;
 }
 
 .modal-title {
@@ -107,15 +145,445 @@
   margin: 0;
   font-size: 1rem;
   line-height: 1.65;
-  color: #2b3445;
+  color: #362226;
   white-space: pre-wrap;
   word-wrap: break-word;
+}
+
+/* --- 1. Vale por Ticket --- */
+.gift-ticket {
+  position: relative;
+  background: linear-gradient(145deg, #fffaf0 0%, #f6e7cb 100%);
+  border: 2px solid #d49e35;
+  border-radius: 16px;
+  padding: 1.25rem 1.2rem;
+  box-shadow: 0 8px 22px rgba(120, 72, 10, 0.14);
+  overflow: hidden;
+}
+
+.gift-ticket::before,
+.gift-ticket::after {
+  content: "";
+  position: absolute;
+  bottom: 2.85rem;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--surface-light);
+  border: 2px solid #d49e35;
+}
+
+.gift-ticket::before {
+  left: -13px;
+}
+
+.gift-ticket::after {
+  right: -13px;
+}
+
+.gift-ticket-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.65rem;
+}
+
+.gift-ticket-kicker {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #8c5a08;
+}
+
+.gift-ticket-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: rgba(164, 29, 36, 0.12);
+  color: #8a191f;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+}
+
+.gift-ticket-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  color: #7b141b;
+  line-height: 1.22;
+}
+
+.gift-ticket-desc {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: #3a2326;
+  white-space: pre-wrap;
+}
+
+.gift-ticket-perforation {
+  margin: 1.1rem -0.2rem 0.85rem;
+  border-top: 2px dashed rgba(164, 114, 24, 0.45);
+}
+
+.gift-ticket-foot {
+  text-align: center;
+}
+
+.gift-ticket-valid {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #765018;
+}
+
+/* --- 2. Dedicatoria de canción --- */
+.gift-song-card {
+  background: linear-gradient(155deg, #2b0910 0%, #48101a 100%);
+  color: #fdf6ee;
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: 0 12px 28px rgba(45, 8, 14, 0.25);
+}
+
+.gift-song-top {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  margin-bottom: 0.9rem;
+}
+
+.gift-song-disc {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f3d77c 0 18%, #1c0508 20% 42%, #3a0e16 44% 100%);
+  border: 2px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+  animation: songSpin 10s linear infinite;
+}
+
+@keyframes songSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.gift-song-kicker {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--gold-bright);
+  margin-bottom: 0.15rem;
+}
+
+.gift-song-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.gift-song-artist {
+  margin: 0.2rem 0 0;
+  font-size: 0.92rem;
+  color: #e5c6be;
+}
+
+.gift-song-dedication {
+  margin: 0 0 1rem;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #f7ece4;
+  white-space: pre-wrap;
+}
+
+.gift-song-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #f3d77c 0%, #d49e35 100%);
+  color: #211404 !important;
+  font-weight: 700;
+  padding: 0.8rem 1.1rem;
+  border-radius: 12px;
+}
+
+.gift-song-btn:hover {
+  background: linear-gradient(135deg, #faeaab 0%, #e4b653 100%);
+}
+
+/* --- 3. 5 cosas que me enamoran de ti --- */
+.gift-five-intro {
+  margin: 0 0 0.9rem;
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: #4a2a2f;
+  white-space: pre-wrap;
+}
+
+.gift-five-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.gift-five-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: #fff;
+  border: 1px solid rgba(185, 42, 48, 0.18);
+  border-left: 4px solid var(--crimson);
+  border-radius: 12px;
+  padding: 0.78rem 0.9rem;
+  box-shadow: 0 4px 12px rgba(80, 15, 22, 0.06);
+  animation: fiveFadeIn 0.35s ease both;
+}
+
+@keyframes fiveFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.gift-five-num {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--crimson), #921920);
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gift-five-text {
+  font-size: 0.97rem;
+  line-height: 1.5;
+  color: #2c171a;
+  padding-top: 0.15rem;
+}
+
+/* --- 4. Adivinanza --- */
+.gift-riddle-question {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  background: #fff;
+  border: 1px solid rgba(164, 29, 36, 0.2);
+  border-radius: 14px;
+  padding: 0.95rem 1rem;
+  margin-bottom: 0.95rem;
+}
+
+.gift-riddle-icon {
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.gift-riddle-question p {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: #2b1418;
+  white-space: pre-wrap;
+}
+
+.gift-riddle-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.gift-riddle-option {
+  width: 100%;
+  text-align: left;
+  padding: 0.82rem 1rem;
+  border-radius: 12px;
+  border: 1.5px solid rgba(123, 29, 29, 0.24);
+  background: #fff;
+  color: #291316;
+  font-weight: 600;
+  font-size: 0.96rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.gift-riddle-option:hover:not(:disabled) {
+  border-color: var(--crimson);
+  background: #fff5f3;
+}
+
+.gift-riddle-option.is-correct {
+  border-color: #1e7a42;
+  background: #e6f7ed;
+  color: #124d29;
+}
+
+.gift-riddle-option.is-wrong {
+  border-color: #c0392b;
+  background: #fdecec;
+  color: #8e1e19;
+  opacity: 0.72;
+  animation: riddleShake 0.36s ease;
+}
+
+@keyframes riddleShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-4px); }
+}
+
+.gift-riddle-feedback {
+  margin-top: 0.85rem;
+  padding: 0.8rem 0.95rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.gift-riddle-feedback.is-success {
+  background: #e6f7ed;
+  border: 1px solid #5bc284;
+  color: #13532d;
+}
+
+.gift-riddle-feedback.is-error {
+  background: #fdecec;
+  border: 1px solid #e58e88;
+  color: #8e1e19;
+}
+
+/* --- 5. Vale por una sorpresa --- */
+.gift-surprise-card {
+  text-align: center;
+  background: linear-gradient(155deg, #fff9ea 0%, #f5df9c 100%);
+  border: 2px solid #c99124;
+  border-radius: 18px;
+  padding: 1.5rem 1.25rem;
+  box-shadow: 0 10px 26px rgba(135, 86, 8, 0.18);
+}
+
+.gift-surprise-badge {
+  display: inline-block;
+  background: #8a191f;
+  color: #fff8ea;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 0.26rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.7rem;
+}
+
+.gift-surprise-icon {
+  font-size: 2.5rem;
+  line-height: 1;
+  margin-bottom: 0.55rem;
+}
+
+.gift-surprise-title {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  color: #6b1419;
+}
+
+.gift-surprise-desc {
+  margin: 0;
+  font-size: 0.99rem;
+  line-height: 1.62;
+  color: #3d2412;
+  white-space: pre-wrap;
+}
+
+.gift-surprise-hint-wrap {
+  margin-top: 1.05rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed rgba(138, 92, 16, 0.35);
+}
+
+.gift-surprise-hint {
+  margin: 0;
+  padding: 0.75rem 0.95rem;
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: 10px;
+  color: #4c230c;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+/* --- 6. Carta para leer el último día --- */
+.gift-letter {
+  background: linear-gradient(180deg, #fffdf8 0%, #f8eed9 100%);
+  border: 1px solid rgba(196, 148, 56, 0.45);
+  border-radius: 14px;
+  padding: 1.5rem 1.35rem;
+  box-shadow: inset 0 0 28px rgba(176, 130, 48, 0.12);
+}
+
+.gift-letter-seal {
+  text-align: center;
+  font-size: 2rem;
+  line-height: 1;
+  margin-bottom: 0.55rem;
+}
+
+.gift-letter-title {
+  margin: 0 0 1rem;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  color: #7b141b;
+}
+
+.gift-letter-greeting {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.12rem;
+  color: #5b181d;
+}
+
+.gift-letter-body {
+  font-family: var(--font-serif);
+  font-size: 1.03rem;
+  line-height: 1.8;
+  color: #2f1b1d;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.gift-letter-signature {
+  margin: 1.35rem 0 0;
+  text-align: right;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #7b141b;
 }
 
 .modal-preview-actions {
   margin-top: 1.25rem;
   padding-top: 0.9rem;
-  border-top: 1px dashed rgba(29, 39, 56, 0.2);
+  border-top: 1px dashed rgba(37, 19, 22, 0.2);
   display: flex;
   justify-content: flex-end;
 }
@@ -125,7 +593,7 @@
   position: fixed;
   inset: 0;
   z-index: 700;
-  background: rgba(4, 8, 16, 0.92);
+  background: rgba(10, 2, 4, 0.94);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -151,8 +619,15 @@
   height: 42px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.3);
-  background: rgba(11, 22, 40, 0.8);
+  background: rgba(28, 5, 8, 0.85);
   color: #fff;
   font-size: 1.2rem;
   cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gift-song-disc,
+  .gift-five-item {
+    animation: none;
+  }
 }

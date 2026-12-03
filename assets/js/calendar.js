@@ -33,6 +33,28 @@
     counterEl.textContent = `${opened} / 24 abiertos`;
   }
 
+  function updateGiftInside(el, dayObj) {
+    const thumb = el.querySelector('.gift-thumb');
+    const fallback = el.querySelector('.gift-inside-fallback');
+    const iconEl = el.querySelector('.gift-inside-icon');
+    const typeEl = el.querySelector('.gift-inside-type');
+
+    if (thumb && dayObj.thumb_url) {
+      thumb.src = dayObj.thumb_url;
+      thumb.alt = `Recuerdo del día ${dayObj.day}`;
+      thumb.hidden = false;
+      if (fallback) fallback.hidden = true;
+    } else {
+      if (thumb) {
+        thumb.hidden = true;
+        thumb.src = '';
+      }
+      if (fallback) fallback.hidden = false;
+      if (iconEl) iconEl.textContent = dayObj.type_icon || '✨';
+      if (typeEl) typeEl.textContent = dayObj.type_label || '';
+    }
+  }
+
   function applyDayState(dayObj) {
     stateByDay.set(dayObj.day, dayObj);
     const el = grid.querySelector(`.gift[data-day="${dayObj.day}"]`);
@@ -41,23 +63,12 @@
     el.classList.remove('is-locked', 'is-available', 'is-opened', 'is-unwrapping');
 
     const statusLabel = el.querySelector('.gift-status-label');
-    const thumb = el.querySelector('.gift-thumb');
-    const fallback = el.querySelector('.gift-inside-fallback');
 
     if (dayObj.opened) {
       el.classList.add('is-opened');
       el.setAttribute('aria-label', `Día ${dayObj.day} abierto. Ver sorpresa.`);
       if (statusLabel) statusLabel.textContent = '';
-      if (thumb && dayObj.thumb_url) {
-        thumb.src = dayObj.thumb_url;
-        thumb.alt = `Recuerdo del día ${dayObj.day}`;
-        thumb.hidden = false;
-        if (fallback) fallback.hidden = true;
-      } else if (thumb) {
-        thumb.hidden = true;
-        thumb.src = '';
-        if (fallback) fallback.hidden = false;
-      }
+      updateGiftInside(el, dayObj);
     } else if (dayObj.unlocked) {
       el.classList.add('is-available');
       el.setAttribute('aria-label', `Día ${dayObj.day} disponible. Toca para abrir.`);
@@ -65,9 +76,9 @@
     } else {
       el.classList.add('is-locked');
       const left = dayObj.days_left;
-      const text = left === 1 ? 'Falta 1 día' : left > 1 ? `Faltan ${left}d` : '🔒';
-      el.setAttribute('aria-label', `Día ${dayObj.day} bloqueado. ${text}`);
-      if (statusLabel) statusLabel.textContent = `🔒 ${text}`;
+      const text = left === 1 ? '1 día' : left > 1 ? `${left}d` : '';
+      el.setAttribute('aria-label', `Día ${dayObj.day} bloqueado. ${left > 0 ? `Faltan ${left} días` : ''}`);
+      if (statusLabel) statusLabel.textContent = text ? `🔒 ${text}` : '🔒';
     }
   }
 
@@ -135,17 +146,12 @@
       const content = json.data;
 
       if (!wasAlreadyOpened) {
-        // Actualizar miniatura antes de que el envoltorio se rompa
         info.opened = true;
         info.thumb_url = content.image_url || null;
-        const thumb = el.querySelector('.gift-thumb');
-        const fallback = el.querySelector('.gift-inside-fallback');
-        if (thumb && info.thumb_url) {
-          thumb.src = info.thumb_url;
-          thumb.alt = `Recuerdo del día ${day}`;
-          thumb.hidden = false;
-          if (fallback) fallback.hidden = true;
-        }
+        info.content_type = content.content_type || 'photo';
+        info.type_icon = content.type_icon || '✨';
+        info.type_label = content.type_label || '';
+        updateGiftInside(el, info);
 
         if (window.Gift && typeof window.Gift.playOpen === 'function') {
           await window.Gift.playOpen(el);
@@ -189,6 +195,9 @@
       if (info) {
         info.opened = false;
         info.thumb_url = null;
+        info.content_type = null;
+        info.type_icon = null;
+        info.type_label = null;
         applyDayState(info);
         updateCounter();
       }

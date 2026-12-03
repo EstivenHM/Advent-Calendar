@@ -61,12 +61,12 @@ function base_path(): string
     }
 
     $script = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
-    $dir = rtrim(dirname($script), '/');
+    $dir = rtrim(str_replace('\\', '/', dirname($script)), '/');
     // Si estamos dentro de /admin o /api, subimos un nivel
     if (preg_match('#/(admin|api)$#', $dir)) {
-        $dir = rtrim(dirname($dir), '/');
+        $dir = rtrim(str_replace('\\', '/', dirname($dir)), '/');
     }
-    $base = ($dir === '/' || $dir === '.') ? '' : $dir;
+    $base = ($dir === '' || $dir === '/' || $dir === '.') ? '' : $dir;
     return $base;
 }
 

@@ -4,7 +4,7 @@
 }
 
 .admin-header {
-  background: rgba(11, 22, 40, 0.9);
+  background: rgba(28, 5, 8, 0.92);
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
@@ -107,7 +107,7 @@
 .day-card-media {
   position: relative;
   aspect-ratio: 16 / 10;
-  background: rgba(9, 18, 34, 0.85);
+  background: rgba(22, 4, 7, 0.85);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -130,7 +130,7 @@
   position: absolute;
   top: 0.55rem;
   left: 0.55rem;
-  background: rgba(11, 22, 40, 0.88);
+  background: rgba(28, 5, 8, 0.88);
   border: 1px solid var(--gold);
   color: var(--gold-bright);
   padding: 0.2rem 0.55rem;
@@ -229,6 +229,7 @@
 }
 
 .form-group input[type="text"],
+.form-group input[type="url"],
 .form-group input[type="date"],
 .form-group input[type="password"],
 .form-group select,
@@ -237,7 +238,7 @@
   padding: 0.7rem 0.85rem;
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(9, 18, 34, 0.75);
+  background: rgba(18, 4, 8, 0.72);
   color: var(--text-main);
 }
 
@@ -320,4 +321,142 @@
   border: 0;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
   margin: 0.25rem 0;
+}
+
+.day-card.is-finale {
+  border-color: rgba(235, 192, 92, 0.7);
+  box-shadow: 0 0 24px rgba(235, 192, 92, 0.15);
+}
+
+.day-badge-gold {
+  background: linear-gradient(135deg, #f3d77c, #c48c24);
+  color: #211503;
+  border-color: #fff3c4;
+}
+
+.day-placeholder-type {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  opacity: 0.85;
+}
+
+.day-placeholder-type small {
+  font-size: 0.78rem;
+  color: var(--gold-bright);
+}
+
+.tag-type {
+  background: rgba(255, 255, 255, 0.11);
+  color: var(--text-main);
+}
+
+/* Selector visual de tipo de regalo */
+.type-selector {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+@media (min-width: 540px) {
+  .type-selector {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.type-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.7rem 0.5rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(18, 4, 8, 0.55);
+  color: var(--text-muted);
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.12s ease;
+  user-select: none;
+}
+
+.type-option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.type-option:hover {
+  border-color: rgba(230, 184, 92, 0.5);
+  color: var(--text-main);
+}
+
+.type-option.is-selected {
+  border-color: var(--gold-bright);
+  background: rgba(230, 184, 92, 0.18);
+  color: var(--gold-bright);
+  box-shadow: 0 0 0 1px rgba(247, 212, 134, 0.4);
+}
+
+.type-option-icon {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.type-option-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.type-hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+}
+
+.type-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.type-fields[hidden],
+#image-section[hidden] {
+  display: none;
+}
+
+.five-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.video-preview-wrap {
+  margin-top: 0.5rem;
+  background: rgba(18, 4, 8, 0.65);
+  border-radius: 12px;
+  padding: 0.75rem;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.video-preview-wrap video {
+  width: 100%;
+  max-height: 340px;
+  border-radius: 10px;
+  background: #000;
+}
+
+.video-duration-note {
+  margin: 0.3rem 0 0;
+  font-size: 0.84rem;
+}
+
+.video-duration-note.is-warn {
+  color: #ffd08a;
 }

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/calendar_logic.php';
+require_once __DIR__ . '/../includes/day_types.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     json_response(false, null, 'Método no permitido.', 405);
@@ -62,7 +63,10 @@ if ($isPreview) {
     }
 }
 
-$stmt = $pdo->prepare('SELECT day_number, title, description, image_path FROM days WHERE day_number = :day');
+$stmt = $pdo->prepare(
+    'SELECT day_number, content_type, title, description, image_path, video_path, content_data
+     FROM days WHERE day_number = :day'
+);
 $stmt->execute([':day' => $dayNum]);
 $day = $stmt->fetch();
 
@@ -70,22 +74,4 @@ if (!$day) {
     json_response(false, null, 'Día no encontrado.', 404);
 }
 
-$hasContent = trim((string)$day['title']) !== ''
-    || trim((string)$day['description']) !== ''
-    || !empty($day['image_path']);
-
-if (!$hasContent) {
-    json_response(true, [
-        'day'         => $dayNum,
-        'title'       => 'Sorpresa en preparación 🎁',
-        'description' => 'Este regalito todavía se está envolviendo con mucho cariño. Vuelve pronto ❤️',
-        'image_url'   => null,
-    ]);
-}
-
-json_response(true, [
-    'day'         => $dayNum,
-    'title'       => $day['title'] ?: ('Día ' . $dayNum),
-    'description' => $day['description'] ?? '',
-    'image_url'   => !empty($day['image_path']) ? base_url($day['image_path']) : null,
-]);
+json_response(true, build_day_open_payload($day));
