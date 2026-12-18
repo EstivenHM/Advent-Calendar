@@ -1,9 +1,16 @@
 Options -Indexes
 
-# Descomenta las siguientes 3 líneas en producción (InfinityFree / Hostinger) con SSL activo:
-# RewriteEngine On
+RewriteEngine On
+
+# Descomenta las siguientes 2 líneas en producción (InfinityFree / Hostinger) con SSL activo:
 # RewriteCond %{HTTPS} !=on
 # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Rutas limpias para Demo, Recuperación y Modo Tienda (aislamiento por instancia)
+RewriteRule ^demo/?$ demo.php [L,QSA]
+RewriteRule ^recuperar/?$ recover.php [L,QSA]
+RewriteRule ^d/([a-zA-Z0-9_-]+)/?$ view.php?slug=$1 [L,QSA]
+RewriteRule ^mi-diseno/editar/([a-fA-F0-9]{32,128})/?$ edit_design.php?token=$1 [L,QSA]
 
 ErrorDocument 404 /404.php
 

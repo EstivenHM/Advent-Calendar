@@ -48,6 +48,7 @@ $startDate = get_setting('start_date', '2026-12-01');
       </div>
       <nav class="admin-nav">
         <a class="btn btn-gold btn-sm" href="<?= e(base_url('calendar.php?preview=1')) ?>">🎁 Probar calendario</a>
+        <a class="btn btn-ghost btn-sm" href="<?= e(base_url('admin/store.php')) ?>">🛍️ Tienda / Instancias</a>
         <a class="btn btn-ghost btn-sm" href="<?= e(base_url('admin/settings.php')) ?>">⚙️ Configuración</a>
         <a class="btn btn-ghost btn-sm" href="<?= e(base_url('logout.php')) ?>">Salir</a>
       </nav>

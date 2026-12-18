@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/store_designs.php';
 
 start_app_session();
 
@@ -65,6 +66,11 @@ $setupOk = isset($_GET['setup']) && $_GET['setup'] === 'ok';
       <button type="button" class="key key-action" data-action="clear" aria-label="Limpiar">C</button>
       <button type="button" class="key" data-digit="0">0</button>
       <button type="button" class="key key-action" data-action="back" aria-label="Borrar">⌫</button>
+    </div>
+
+    <div class="pin-footer-links" style="margin-top:1.15rem;display:flex;flex-direction:column;gap:0.45rem;">
+      <a class="btn btn-gold btn-sm btn-block" href="<?= e(base_url(demo_path())) ?>">✨ Probar Demo Interactiva</a>
+      <a class="btn btn-ghost btn-sm btn-block" href="<?= e(base_url(recover_path())) ?>">🔑 ¿Perdiste tu enlace de edición?</a>
     </div>
   </main>
 

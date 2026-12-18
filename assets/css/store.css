@@ -1,0 +1,198 @@
+/* Estilos para el modo Tienda: editor privado del comprador, tarjeta de enlace público y recuperación */
+
+.private-edit-banner {
+  background: linear-gradient(90deg, #6b1218, #9b1c23);
+  border-bottom: 1px solid rgba(255, 200, 180, 0.25);
+  color: #fff4f0;
+  padding: 0.7rem 1rem;
+  font-size: 0.88rem;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.private-edit-banner strong {
+  color: #ffe299;
+}
+
+/* Tarjeta destacada verde/esmeralda: Enlace para regalar (evita confusión de URLs) */
+.share-box {
+  background: linear-gradient(145deg, rgba(16, 78, 56, 0.92) 0%, rgba(11, 51, 38, 0.96) 100%);
+  border: 1.5px solid rgba(94, 224, 166, 0.52);
+  border-radius: 18px;
+  padding: 1.25rem 1.35rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+}
+
+.share-box.is-draft {
+  background: linear-gradient(145deg, rgba(66, 46, 12, 0.92) 0%, rgba(42, 26, 8, 0.96) 100%);
+  border-color: rgba(247, 217, 140, 0.55);
+}
+
+.share-box-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.share-box-head h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  color: #fff;
+}
+
+.share-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.26rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.share-status-pill.is-published {
+  background: rgba(74, 222, 128, 0.2);
+  color: #a7f3d0;
+  border: 1px solid rgba(74, 222, 128, 0.5);
+}
+
+.share-status-pill.is-draft {
+  background: rgba(251, 191, 36, 0.2);
+  color: #fde68a;
+  border: 1px solid rgba(251, 191, 36, 0.5);
+}
+
+.share-box-desc {
+  margin: 0 0 0.85rem;
+  font-size: 0.92rem;
+  color: rgba(245, 250, 247, 0.9);
+  line-height: 1.5;
+}
+
+.share-url-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 0.85rem;
+}
+
+.share-url-input {
+  flex: 1 1 260px;
+  padding: 0.68rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(6, 22, 16, 0.55);
+  color: #eafff5;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88rem;
+}
+
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.btn-emerald {
+  background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+  color: #052e16;
+  font-weight: 700;
+}
+
+.btn-emerald:hover:not(:disabled) {
+  background: linear-gradient(135deg, #4ade80 0%, #16a34a 100%);
+}
+
+.btn-whatsapp {
+  background: #25d366;
+  color: #052e16;
+  font-weight: 700;
+}
+
+.btn-whatsapp:hover:not(:disabled) {
+  background: #3be078;
+}
+
+.store-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.15rem;
+}
+
+.store-tab-btn {
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.store-tab-btn.is-active {
+  background: linear-gradient(135deg, var(--gold) 0%, #cf9532 100%);
+  color: #1f1303;
+  border-color: transparent;
+}
+
+.store-panel[hidden] {
+  display: none;
+}
+
+.store-table-wrap {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 0.75rem;
+}
+
+.store-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.store-table th,
+.store-table td {
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.store-table th {
+  color: var(--gold-bright);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.created-links-box {
+  background: rgba(16, 78, 56, 0.35);
+  border: 1px solid rgba(94, 224, 166, 0.5);
+  border-radius: 14px;
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.25rem;
+}
+
+.created-links-box h3 {
+  margin: 0 0 0.5rem;
+  color: #a7f3d0;
+  font-size: 1.05rem;
+}
+
+.created-links-box code {
+  display: block;
+  padding: 0.5rem 0.7rem;
+  margin: 0.3rem 0 0.65rem;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 8px;
+  word-break: break-all;
+  color: #fff;
+  font-size: 0.84rem;
+}
